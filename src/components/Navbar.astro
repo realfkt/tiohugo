@@ -1,0 +1,83 @@
+﻿---
+const links = [
+  { name: "Certificación", href: "#certificacion" },
+  { name: "Materiales", href: "#materiales" },
+  { name: "Cómo Funciona", href: "#como-funciona" },
+  { name: "Testimonios", href: "#testimonios" },
+];
+const whatsappLink = "https://wa.me/56957862131?text=Hola%20T%C3%ADo%20Hugo%2C%20quiero%20coordinar%20un%20retiro%20de%20reciclaje%20a%20domicilio";
+---
+
+<header id="navbar" class="sticky top-0 z-50 w-full transition-all duration-300 bg-[#13261E]/85 backdrop-blur-md supports-[backdrop-filter]:bg-[#13261E]/75 border-b border-[#238644]/40 shadow-[0_4px_25px_-4px_rgba(35,134,68,0.3)]" x-data="{ open: false }">
+  <div class="hidden md:flex bg-[#0e1c16] text-[#C8D6CF] text-xs py-2 px-4 justify-between items-center">
+    <span>Peñalolén y sector oriente · Santiago | +56 9 5786 2131</span>
+    <span class="font-semibold text-white">Reciclador de Base Certificado ChileValora</span>
+  </div>
+  
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center transition-all duration-300" id="nav-container">
+    <a href="/" class="flex flex-col">
+      <span class="text-2xl font-extrabold text-white tracking-tight">TÍO HUGO</span>
+      <span class="text-xs text-[#C8D6CF]">Reciclaje a Domicilio</span>
+    </a>
+    
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex gap-6 items-center">
+      {links.map(link => (
+        <a href={link.href} class="text-[#C8D6CF] hover:text-white transition-colors duration-200">{link.name}</a>
+      ))}
+      <a href={whatsappLink} class="bg-[#E86A24] hover:bg-[#D05816] text-white px-5 py-2 rounded-full font-semibold transition-all duration-200 whitespace-nowrap">
+        Agendar Retiro
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button 
+        class="md:hidden text-white" 
+        @click="open = !open" 
+        aria-expanded="false" 
+        aria-controls="mobile-menu"
+        x-bind:aria-expanded="open.toString()"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        <path x-show="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Panel -->
+  <div 
+    id="mobile-menu"
+    class="md:hidden bg-[#13261E]/95 backdrop-blur-lg border-t border-[#238644]/30 p-4 space-y-4" 
+    x-show="open" 
+    x-cloak
+  >
+      {links.map(link => (
+        <a href={link.href} @click="open = false" class="block text-[#C8D6CF] hover:text-white transition-colors duration-200 text-lg font-medium">{link.name}</a>
+      ))}
+      <a href={whatsappLink} @click="open = false" class="block bg-[#E86A24] hover:bg-[#D05816] text-white px-5 py-3 rounded-full font-semibold transition-colors duration-200 text-center">
+        Agendar Retiro
+      </a>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById("navbar");
+  const navContainer = document.getElementById("nav-container");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add("bg-[#13261E]/95", "backdrop-blur-lg", "shadow-[0_6px_30px_-2px_rgba(35,134,68,0.45)]");
+      navbar.classList.remove("bg-[#13261E]/85");
+      navContainer.classList.add("py-2");
+      navContainer.classList.remove("py-4");
+    } else {
+      navbar.classList.remove("bg-[#13261E]/95", "backdrop-blur-lg", "shadow-[0_6px_30px_-2px_rgba(35,134,68,0.45)]");
+      navbar.classList.add("bg-[#13261E]/85");
+      navContainer.classList.remove("py-2");
+      navContainer.classList.add("py-4");
+    }
+  });
+</script>
+
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>

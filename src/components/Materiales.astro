@@ -1,0 +1,44 @@
+﻿---
+const whatsappLinkBase = "https://wa.me/56957862131?text=Hola%20T%C3%ADo%20Hugo%2C%20quiero%20consultar%20por%20";
+const materials = [
+  { 
+    title: "Plásticos PET y Latas", 
+    desc: "Botellas PET aplastadas y latas limpias, separadas de basura común.",
+    msg: "Plásticos PET y Latas"
+  },
+  { 
+    title: "Papel y Cartón", 
+    desc: "Cajas de cartón desarmadas, papel y cartulinas secas y ordenadas.",
+    msg: "Papel y Cartón"
+  },
+  { 
+    title: "Hogares y Condominios", 
+    desc: "Retiros coordinados con anticipación para casas, departamentos y comunidades.",
+    msg: "un retiro de reciclaje"
+  }
+];
+---
+
+<section id="materiales" class="bg-[#EFF6F2] py-20 lg:py-24 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 space-y-4">
+      <span class="text-[#238644] font-bold tracking-wider text-sm uppercase">MATERIALES Y MODALIDAD</span>
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-[#13261E]">¿Qué retiramos a domicilio?</h2>
+      <p class="text-[#13261E]/70 max-w-2xl mx-auto text-lg">
+        Coordinación ágil y eficiente para retiro en Peñalolén y sector oriente de Santiago.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      {materials.map(m => (
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-[#238644]/10 hover:border-[#238644]/30 transition-colors">
+          <h3 class="text-2xl font-bold text-[#13261E] mb-4">{m.title}</h3>
+          <p class="text-[#13261E]/70 mb-6">{m.desc}</p>
+          <a href={`${whatsappLinkBase}${encodeURIComponent(m.msg)}`} class="text-[#E86A24] font-bold hover:underline">
+            Coordinar por WhatsApp →
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

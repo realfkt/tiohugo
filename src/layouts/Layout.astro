@@ -1,0 +1,29 @@
+﻿---
+interface Props {
+title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>{title}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#13261E] text-[#FFFFFF] font-[Plus_Jakarta_Sans]">
+<slot />
+</body>
+</html>
+
+<style is:global>
+    html {
+        scroll-behavior: smooth;
+    }
+</style>

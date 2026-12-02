@@ -1,0 +1,25 @@
+﻿---
+const testimonials = [
+  { quote: "Increíble la puntualidad, dejan todo impecable y ordenado. Muy recomendados.", name: "Claudia M.", location: "Peñalolén" },
+  { quote: "El servicio es muy serio y profesional. Da gusto reciclar así en casa.", name: "Francisco J.", location: "La Reina" },
+  { quote: "Súper fácil coordinar y siempre llegan cuando dicen. Excelente trabajo.", name: "Beatriz R.", location: "Ñuñoa" }
+];
+---
+
+<section id="testimonios" class="bg-[#13261E] py-20 lg:py-24 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16 space-y-4">
+      <span class="text-[#E86A24] font-bold tracking-wider text-sm uppercase">CONFIANZA DE LA COMUNIDAD</span>
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-white">Vecinos y hogares que reciclan con tranquilidad</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      {testimonials.map(t => (
+        <div class="bg-[#238644] p-8 rounded-2xl">
+          <p class="text-white mb-6 italic">"{t.quote}"</p>
+          <div class="font-bold text-white">{t.name}</div>
+          <div class="text-[#C8D6CF] text-sm">{t.location}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

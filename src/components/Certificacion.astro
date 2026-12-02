@@ -1,0 +1,46 @@
+﻿---
+const whatsappLink = "https://wa.me/56957862131?text=Hola%20T%C3%ADo%20Hugo%2C%20quiero%20consultar%20por%20el%20retiro%20de%20reciclaje";
+---
+
+<section id="certificacion" class="bg-white py-20 lg:py-24 px-4">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+    <!-- Columna izquierda: Bloque visual -->
+    <div class="lg:col-span-5 bg-gradient-to-br from-[#EFF6F2] to-[#DCECE3] p-8 rounded-3xl border border-[#238644]/10 shadow-inner">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#238644]/10">
+        <div class="text-[#238644] font-bold text-sm mb-4 uppercase tracking-wider">ChileValora · Bureau Veritas</div>
+        <div class="space-y-1">
+          <p class="font-bold text-[#13261E]">Reciclador de Base</p>
+          <p class="text-sm text-[#13261E]/70">Perfil P-3830-9611-001-V01</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Contenido -->
+    <div class="lg:col-span-7 space-y-6">
+      <span class="text-[#238644] font-bold tracking-wider text-sm uppercase">Respaldo certificado</span>
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-[#13261E] leading-tight">
+        Respaldo profesional y seguridad en cada retiro
+      </h2>
+      <p class="text-[#13261E]/80 text-lg">
+        Nuestro servicio se basa en la evaluación y certificación de competencias laborales, garantizando un manejo adecuado, seguro y responsable de tus materiales.
+      </p>
+      
+      <ul class="space-y-4">
+        {[
+          "Recolección planificada y segura: rutas organizadas, protocolo y uso de elementos de seguridad.",
+          "Clasificación y pre-tratamiento manual: separación ordenada y preparación limpia de materiales.",
+          "Gestión responsable y transparente: manejo formal del material reciclable con foco ambiental."
+        ].map(item => (
+          <li class="flex items-start gap-3">
+            <span class="text-[#238644] mt-1 font-bold">✓</span>
+            <span class="text-[#13261E]/90">{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <a href={whatsappLink} class="inline-block text-[#E86A24] font-bold hover:underline">
+        Consultar por WhatsApp →
+      </a>
+    </div>
+  </div>
+</section>
